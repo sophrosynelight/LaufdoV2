@@ -1,5 +1,5 @@
 name: APK bauen und prüfen
-on: { push: { branches: [apk-test] } }
+on: { push: { branches: [apk-test], paths-ignore: ['android/signiert/**', '.github/workflows/signiert.yml', 'android/test/signiert.py'] } }
 permissions: { contents: write }
 jobs:
   apk:

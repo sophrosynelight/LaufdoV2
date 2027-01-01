@@ -1,0 +1,21 @@
+name: Signiertes APK prüfen
+on: { push: { branches: [apk-test], paths: ['android/signiert/**'] } }
+permissions: { contents: write }
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Signatur und Aktualisieren prüfen
+        run: |
+          mkdir -p /tmp/erg; BT=$(ls -d $ANDROID_HOME/build-tools/* | tail -1); for f in android/signiert/*.apk; do echo "== $f"; $BT/apksigner verify --verbose --print-certs "$f"; $BT/zipalign -c -v 4 "$f" | tail -1; $BT/aapt2 dump badging "$f" | grep -E "^package|debuggable|uses-permission"; done 2>&1 | grep -v WARNING | tee /tmp/erg/signatur.txt
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"; I="system-images;android-35;google_apis;x86_64"; (yes || true) | sdkmanager --install "$I" emulator platform-tools > /tmp/sdk.txt 2>&1 || tail -5 /tmp/sdk.txt
+          export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"; echo no | avdmanager create avd -n t -k "$I" -d pixel_6 --force; nohup emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > /tmp/erg/emulator2.txt 2>&1 &
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"; timeout 240 adb wait-for-device; for i in $(seq 100); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 4; done
+          python3 android/test/signiert.py 2>&1 | tee /tmp/erg/signiert.txt
+      - name: Ergebnis ablegen
+        if: always()
+        run: |
+          cd /tmp/erg && git init -q -b ergebnis && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com" && git add -A && git commit -q -m "Prüfung des signierten APK" && git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:apk-test-ergebnis
