@@ -1,0 +1,14 @@
+OK   Installiert Performing Streamed Install
+Success
+OK   Startet 
+   nicht gesehen: ^beispiel-1\.fit$ ['Images', 'Audio', 'Videos', 'Documents', 'Recent files', 'Grid view', 'Show roots', 'Recent', 'Search', 'More options', 'No items']
+OK   Import 
+OK   Ort 
+OK   Aktualisiert über die alte Version Performing Streamed Install
+Success
+    versionCode=131 minSdk=29 targetSdk=34
+Failed to write while dumping service package: Broken pipe
+OK   Daten nach dem Aktualisieren da 
+OK   Kein Debug-Zugang 
+OK   Cloud-Sicherung aus 
+    Fehler im Protokoll: keine
