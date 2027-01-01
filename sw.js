@@ -1,5 +1,5 @@
 // Macht die App offline nutzbar. Bei jeder neuen App-Version muss sich VERSION ändern.
-const VERSION = 'laufdo-1.2.0', KARTE = 'laufdo-karte', WOCHE = 6048e5, MAX = 600;
+const VERSION = 'laufdo-1.3.0', KARTE = 'laufdo-karte', WOCHE = 6048e5, MAX = 600;
 const DATEIEN = ['./', 'index.html', 'app.css', 'laufdo.js'], DAZU = ['roboto.woff', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maske.png'];
 addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(async c => { const r = d => new Request(d, { cache: 'reload' }); await c.addAll(DATEIEN.map(r)); await Promise.allSettled(DAZU.map(d => c.add(r(d)))); })));
 addEventListener('activate', e => e.waitUntil((async () => { for (const k of await caches.keys()) if (/^laufdo-\d/.test(k) && k !== VERSION) await caches.delete(k); await clients.claim(); })()));

@@ -4,6 +4,9 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- allowBackup aus: Android lädt die Trainingsdaten nicht in die Google-Cloud -->
     <application android:label="Laufdo" android:icon="@mipmap/symbol" android:theme="@style/Laufdo" android:allowBackup="false" android:dataExtractionRules="@xml/keine_cloud" android:usesCleartextTraffic="false">
+        <!-- Die Web-Ansicht von Android soll nichts an Google melden; sie zeigt nur die eingebaute App -->
+        <meta-data android:name="android.webkit.WebView.EnableSafeBrowsing" android:value="false" />
+        <meta-data android:name="android.webkit.WebView.MetricsOptOut" android:value="true" />
         <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
             <intent-filter><action android:name="android.intent.action.SEND" /><action android:name="android.intent.action.SEND_MULTIPLE" /><category android:name="android.intent.category.DEFAULT" /><data android:mimeType="application/octet-stream" /><data android:mimeType="application/vnd.ant.fit" /><data android:mimeType="application/fit" /><data android:mimeType="image/fits" /><data android:mimeType="application/fits" /><data android:mimeType="application/zip" /></intent-filter>

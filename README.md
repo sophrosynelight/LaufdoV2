@@ -41,9 +41,9 @@ Steht dauerhaft «Wird geladen …», fehlt meist `laufdo.js` auf der Webseite, 
 
 ## Karte offline nutzen
 
-Die Landeskarte von swisstopo geht auch ohne Internet. Jeder Ausschnitt, den du mit Internet ansiehst, bleibt auf dem Gerät gespeichert. Unter «Daten», «Karten für alle Routen laden» holst du die Karten zu allen Routen auf einmal. Die Karten sind nicht Teil des Backups, lade sie auf jedem Gerät einmal.
+Die Landeskarte von swisstopo geht auch ohne Internet. Unter «Daten», «Karte» lädst du die ganze Schweiz in der gewählten Genauigkeit, dazu auf Wunsch sehr feine Karten rund um deine Routen. Mit «Nur gespeicherte Karten nutzen» fragt die App beim Ansehen keinen Server mehr. Die Karten sind nicht Teil des Backups, lade sie auf jedem Gerät einmal.
 
-OpenStreetMap ist wählbar, braucht aber Internet und die Webadresse. Fehlt der Kartenhintergrund, steht der Grund unter der Karte.
+OpenStreetMap für Routen im Ausland braucht Internet, die Webadresse oder die Android-App und deine Zustimmung. Fehlt der Kartenhintergrund, steht der Grund unter der Karte.
 
 ## Orte
 

@@ -31,6 +31,7 @@ public class MainActivity extends Activity {
         super.onCreate(b);
         WebView.setWebContentsDebuggingEnabled((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0);
         web = new WebView(this);
+        web.setBackgroundColor(getColor(R.color.grund));
         setContentView(web);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -110,6 +111,8 @@ public class MainActivity extends Activity {
         }
         @JavascriptInterface public boolean schreibe(String b64) { try { ziel.write(Base64.decode(b64, Base64.NO_WRAP)); return true; } catch (Exception e) { return false; } }
         @JavascriptInterface public boolean fertig() { try { ziel.close(); ziel = null; return true; } catch (Exception e) { return false; } }
+        /** Bildschirm an lassen, solange Karten geladen werden */
+        @JavascriptInterface public void wach(boolean an) { runOnUiThread(() -> { if (an) getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); else getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); }); }
         @JavascriptInterface public String eingang() {
             JSONArray a = new JSONArray();
             synchronized (eingang) { for (; gemeldet < eingang.size(); gemeldet++) try { a.put(new JSONObject().put("n", gemeldet).put("name", name(eingang.get(gemeldet)))); } catch (Exception e) { /* überspringen */ } }

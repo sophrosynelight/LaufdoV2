@@ -1,3 +1,3 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources><color name="band">#b5341a</color>
-<style name="Laufdo" parent="@android:style/Theme.DeviceDefault.DayNight"><item name="android:windowActionBar">false</item><item name="android:windowNoTitle">true</item><item name="android:statusBarColor">@color/band</item><item name="android:windowLightStatusBar">false</item></style></resources>
+<resources><color name="band">#b5341a</color><color name="symbol">#b5341a</color><color name="grund">#ffffff</color><bool name="hell">true</bool>
+<style name="Laufdo" parent="@android:style/Theme.DeviceDefault.DayNight"><item name="android:windowActionBar">false</item><item name="android:windowNoTitle">true</item><item name="android:statusBarColor">@color/band</item><item name="android:windowLightStatusBar">false</item><item name="android:navigationBarColor">@color/grund</item><item name="android:windowLightNavigationBar">@bool/hell</item><item name="android:windowBackground">@color/grund</item></style></resources>

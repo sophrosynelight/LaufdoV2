@@ -11,7 +11,8 @@ jobs:
         run: |
           mkdir -p /tmp/erg; export JAVA_HOME="${JAVA_HOME_17_X64:-$JAVA_HOME}"; cd android
           ./gradlew --no-daemon assembleDebug assembleRelease 2>&1 | tee /tmp/erg/bau.txt | tail -40; test "${PIPESTATUS[0]}" = 0
-          cp app/build/outputs/apk/debug/app-debug.apk /tmp/erg/laufdo-test.apk; cp app/build/outputs/apk/release/*.apk /tmp/erg/ ; BT=$(ls -d $ANDROID_HOME/build-tools/* | tail -1)
+          cp app/build/outputs/apk/debug/app-debug.apk /tmp/erg/laufdo-test.apk; cp app/build/outputs/apk/release/app-release-unsigned.apk /tmp/erg/unsigniert-130.apk
+          ./gradlew --no-daemon -q assembleRelease -Pnummer=131; cp app/build/outputs/apk/release/app-release-unsigned.apk /tmp/erg/unsigniert-131.apk; BT=$(ls -d $ANDROID_HOME/build-tools/* | tail -1)
           { $BT/aapt2 dump badging /tmp/erg/laufdo-test.apk | head -20; $BT/aapt2 dump permissions /tmp/erg/laufdo-test.apk; $BT/apksigner verify -v /tmp/erg/laufdo-test.apk | head -5; ls -la /tmp/erg; } > /tmp/erg/apk.txt 2>&1
       - name: Kartenserver prüfen
         if: always()
@@ -24,7 +25,7 @@ jobs:
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"; I="system-images;android-35;google_apis;x86_64"
           (yes || true) | sdkmanager --install "$I" emulator platform-tools > /tmp/sdk.txt 2>&1 || tail -5 /tmp/sdk.txt
           export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
-          echo no | avdmanager create avd -n t -k "$I" -d pixel_6 --force; nohup emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > /tmp/erg/emulator.txt 2>&1 &
+          echo no | avdmanager create avd -n t -k "$I" -d pixel_6 --force; nohup emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -partition-size 8000 -gpu swiftshader_indirect -memory 4096 > /tmp/erg/emulator.txt 2>&1 &
           export PATH="$ANDROID_HOME/platform-tools:$PATH"; timeout 240 adb wait-for-device; for i in $(seq 150); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 4; done
           pip install -q websocket-client 2>&1 | tail -1 || pip install -q --break-system-packages websocket-client; python3 android/test/pruefe.py 2>&1 | tee /tmp/erg/pruefung.txt; adb logcat -d 2>/dev/null | grep -iE "chromium|AndroidRuntime|laufdo" | tail -60 > /tmp/erg/logcat.txt
       - name: Ergebnis ablegen
