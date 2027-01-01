@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https://wmts.geo.admin.ch; connect-src 'self' https://wmts.geo.admin.ch https://data.geo.admin.ch https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#b5341a">
+<title>Laufdo</title>
+<meta name="description" content="Trainingstagebuch für FIT-Dateien. Alle Daten bleiben auf deinem Gerät.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+<svg viewBox="0 0 520 110" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="2.5"><path d="M0 118C190 118 270 60 300-10M46 128C250 126 330 66 362-10M92 138C310 134 390 72 424-10M138 148C370 142 450 78 486-10M184 158C430 150 510 84 548-10"/></svg>
+<div class="in row sp"><div><h1>Laufdo</h1><p id="stand">Wird geladen …</p></div><button type="button" class="btn imp" data-tu="import">FIT importieren</button></div>
+</header>
+<nav aria-label="Ansichten"><div class="in">
+<a href="#uebersicht"><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-7M21 20H2"/></svg>Übersicht</a>
+<a href="#aktivitaeten"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Aktivitäten</a>
+<a href="#auswertung"><svg viewBox="0 0 24 24"><path d="M3 16l5-6 4 4 8-9M15 5h5v5"/></svg>Auswertung</a>
+<a href="#vergleich" class="gr">Vergleich</a>
+<a href="#schuhe"><svg viewBox="0 0 24 24"><path d="M3 8v9h18v-3c0-2-2-2.500-4-3l-5-4-2 2c-2 1.500-5 1-7-1z"/></svg>Schuhe</a>
+<a href="#daten"><svg viewBox="0 0 24 24"><path d="M12 3v11M8 10l4 4 4-4M4 16v4h16v-4"/></svg>Daten</a>
+</div></nav>
+<main class="in" id="main"><section class="start"><h2>Laufdo startet nicht</h2><p>Das Programm wurde nicht geladen. Häufigste Ursache: Auf der Webseite fehlt die Datei <strong>laufdo.js</strong>, oder der Browser zeigt noch eine alte Version.</p><p>Lade die Seite mit Ctrl und F5 neu. Hilft das nicht, lade alle Dateien aus dem ZIP nochmals hoch.</p></section></main>
+<noscript><p class="in">Laufdo braucht JavaScript.</p></noscript>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="fitwahl" multiple hidden aria-label="FIT-Dateien wählen">
+<input type="file" id="zipwahl" hidden aria-label="Backup wählen">
+<script src="laufdo.js"></script>
+</body>
+</html>
