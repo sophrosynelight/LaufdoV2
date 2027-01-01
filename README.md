@@ -45,6 +45,10 @@ Die Landeskarte von swisstopo geht auch ohne Internet. Jeder Ausschnitt, den du 
 
 OpenStreetMap ist wählbar, braucht aber Internet und die Webadresse. Fehlt der Kartenhintergrund, steht der Grund unter der Karte.
 
+## Orte
+
+Unter jeder Aktivität steht, wo sie begann und endete. Die App bestimmt den Ort auf dem Gerät, mit einem eingebauten Ortsverzeichnis. Dafür werden keine Positionen versendet. Unter «Daten», «Orte» lässt sich das einschränken oder ausschalten, und der eigene Wohnort kann als «Zuhause» erscheinen.
+
 ## Karten und Schrift
 
-Karten: © swisstopo, swisstopo.admin.ch. © OpenStreetMap-Mitwirkende, openstreetmap.org/copyright. Schrift: Roboto, siehe Schrift-Lizenz.txt.
+Karten: © swisstopo, swisstopo.admin.ch. © OpenStreetMap-Mitwirkende, openstreetmap.org/copyright. Orte: amtliches Ortschaftenverzeichnis, © swisstopo. Städte ausserhalb der Schweiz: Natural Earth, gemeinfrei. Schrift: Roboto, siehe Schrift-Lizenz.txt.
