@@ -1,0 +1,18 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'io.github.sophrosynelight.laufdo'
+    compileSdk 35
+    defaultConfig { applicationId 'io.github.sophrosynelight.laufdo'; minSdk 29; targetSdk 34; versionCode 1; versionName '1.2' }
+    buildTypes { debug { applicationIdSuffix '.test' } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { checkReleaseBuilds false }
+}
+// Die Web-App aus dem Hauptordner wird unverändert eingepackt, nur android.js kommt dazu
+tasks.register('webApp', Copy) {
+    from(rootDir.parentFile) { include 'index.html', 'laufdo.js', 'app.css', 'roboto.woff', 'icon-*.png', 'manifest.webmanifest', 'Schrift-Lizenz.txt' }
+    from(new File(rootDir, 'android.js'))
+    into "$projectDir/src/main/assets/www"
+    filesMatching('index.html') { filter { z -> z.replace('<script src="laufdo.js"></script>', '<script src="android.js"></script><script src="laufdo.js"></script>') } }
+    filteringCharset = 'UTF-8'
+}
+preBuild.dependsOn 'webApp'
